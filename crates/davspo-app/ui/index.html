@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>davspo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <label class="row strong">Automation <input type="checkbox" id="enabled" role="switch"></label>
+
+  <section aria-live="polite">
+    <div class="row"><span>DaVinci Resolve</span><span id="resolve" class="value">…</span></div>
+    <div class="row"><span id="player-name">Spotify</span><span id="playback" class="value">…</span></div>
+    <p id="problem" hidden></p>
+  </section>
+
+  <section id="music">
+    <div id="title">Nothing playing</div>
+    <div id="artist"></div>
+    <div class="controls">
+      <button data-action="previous" aria-label="Previous track">⏮&#xFE0E;</button>
+      <button id="toggle" data-action="play">Play</button>
+      <button data-action="next" aria-label="Next track">⏭&#xFE0E;</button>
+    </div>
+  </section>
+
+  <section>
+    <label class="row">When the timeline plays
+      <select id="action">
+        <option value="pause">Pause music</option>
+        <option value="duck">Duck music</option>
+        <option value="mute">Mute music</option>
+        <option value="nothing">Do nothing</option>
+      </select>
+    </label>
+    <label class="slider" id="duck-row"><span>Ducked volume</span><output for="duckPercent"></output>
+      <input type="range" id="duckPercent" min="0" max="100" step="5"></label>
+    <label class="slider"><span>Restore after</span><output for="resumeDelayMs"></output>
+      <input type="range" id="resumeDelayMs" min="0" max="10000" step="250"></label>
+    <label class="slider"><span>Fade duration</span><output for="fadeMs"></output>
+      <input type="range" id="fadeMs" min="0" max="3000" step="50"></label>
+    <label class="row">Launch at login <input type="checkbox" id="login" role="switch"></label>
+  </section>
+
+  <details>
+    <summary>Diagnostic log</summary>
+    <pre id="log" tabindex="0"></pre>
+    <p id="log-path"></p>
+  </details>
+</body>
+</html>
